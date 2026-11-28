@@ -1,6 +1,6 @@
 [package]
 name = "krpc-client"
-version = "0.7.0"
+version = "0.8.0"
 edition = "2021"
 authors = ["Kyle Ladd <kyle@ladd.io>"]
 description = "A stand-alone client for the Kerbal Space Program kRPC mod."
@@ -24,6 +24,9 @@ tokio = { version = "1.43.1", optional = true, features = [
   "rt",
   "sync",
 ] }
+
+[dev-dependencies]
+tokio = { version = "1.43.1", features = ["macros", "rt-multi-thread", "time"] }
 
 [build-dependencies]
 syn = { version = "2.0", features = ["full"] }

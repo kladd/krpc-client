@@ -1,4 +1,4 @@
-use std::{io, sync::PoisonError};
+use std::io;
 
 use thiserror::Error;
 
@@ -18,10 +18,28 @@ pub enum RpcError {
     },
 
     #[error(
+        "Connection handshake failed: {0}. This client requires kRPC \
+         v0.8.0 or later"
+    )]
+    Handshake(String),
+
+    #[error(
         "Server protocol version {0} is not supported; this client \
-         requires protocol version 1 (kRPC v0.7.0 or later)"
+         requires protocol version 2 (kRPC v0.8.0 or later)"
     )]
     UnsupportedProtocolVersion(u32),
+
+    #[error("Connection closed")]
+    ConnectionClosed,
+
+    #[error("The server ended the connection ({reason:?}): {message}")]
+    Disconnected {
+        reason: DisconnectReason,
+        message: String,
+    },
+
+    #[error("Connection lost: {0}")]
+    ConnectionLost(String),
 
     #[error("{service}.{name}: {description}")]
     Server {
@@ -29,6 +47,9 @@ pub enum RpcError {
         name: String,
         description: String,
     },
+
+    #[error("Stream removed")]
+    StreamRemoved,
 
     /// `Client` errors capture runtime errors from within
     /// the client.
@@ -50,13 +71,18 @@ pub enum RpcError {
 pub enum ConnectionStatus {
     MalformedMessage,
     Timeout,
-    WrongType,
     WrongProtocolVersion,
+    Denied,
     Unknown(i32),
 }
 
-impl<T> From<PoisonError<T>> for RpcError {
-    fn from(_: PoisonError<T>) -> Self {
-        RpcError::Client
-    }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DisconnectReason {
+    Closed,
+    ServerStopped,
+    Removed,
+    MalformedMessage,
+    ProtocolError,
+    Timeout,
+    Unknown(i32),
 }

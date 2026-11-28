@@ -16,7 +16,7 @@ mod schema {
     };
 
     pub use krpc::*;
-    use protobuf::Message;
+    use protobuf::Message as _;
 
     use crate::{client::Client, error::RpcError};
 
@@ -87,7 +87,7 @@ mod schema {
         fn from(error: &Error) -> Self {
             RpcError::Server {
                 service: error.service.clone(),
-                name: error.name.clone(),
+                name: error.exception.clone(),
                 description: error.description.clone(),
             }
         }
@@ -200,7 +200,7 @@ mod schema {
             [$($(#[$value_attr:meta])* $value:ident),+$(,)?]
         ) => {
             $(#[$attr])*
-            #[derive(Debug, Copy, Clone, PartialEq)]
+            #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
             pub enum $name {$(
                 $(#[$value_attr])*
                 $value,
@@ -634,12 +634,9 @@ mod schema {
         Dictionary,
         List,
         Set,
-        Status,
-        Stream,
         Services,
         ProcedureCall,
         ProcedureResult,
-        Event,
         Tuple
     );
 

@@ -5,7 +5,7 @@ use krpc_client::{client::Client, services::space_center::SpaceCenter};
 /// This example creates a stream of get_ut(), awaiting
 /// updates at a rate of 1Hz.
 fn main() -> Result<(), Box<dyn Error>> {
-    let client = Client::new("kRPC TEST", "127.0.0.1", 50000, 50001)?;
+    let client = Client::new("kRPC TEST", "127.0.0.1", 50000)?;
 
     let space_center = SpaceCenter::new(client.clone());
 

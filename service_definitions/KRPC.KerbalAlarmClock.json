@@ -1,10 +1,10 @@
 {
   "KerbalAlarmClock": {
     "id": 5,
-    "documentation": "<doc>\n<summary>\nThis service provides functionality to interact with\n<a href=\"https://forum.kerbalspaceprogram.com/topic/22809-112x-kerbal-alarm-clock-v31300-april-10/\">Kerbal Alarm Clock</a>.\n</summary>\n</doc>",
+    "documentation": "<doc>\n<summary>\nProvides functionality to interact with Kerbal Alarm Clock.\n</summary>\n</doc>",
     "procedures": {
       "AlarmWithName": {
-        "id": 1,
+        "id": 3729363774,
         "parameters": [
           {
             "name": "name",
@@ -19,10 +19,940 @@
           "name": "Alarm",
           "nullable": true
         },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
         "documentation": "<doc>\n<summary>\nGet the alarm with the given <paramref name=\"name\" />, or <c>null</c>\nif no alarms have that name. If more than one alarm has the name,\nonly returns one of them.\n</summary>\n<param name=\"name\">Name of the alarm to search for.</param>\n</doc>"
       },
+      "Alarm_Remove": {
+        "id": 249926927,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nRemoves the alarm. Any further use of this object throws an exception.\n</summary>\n<remarks>\nAny further use of this object throws an exception.\n</remarks>\n</doc>"
+      },
+      "Alarm_get_Action": {
+        "id": 4154109548,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "ENUMERATION",
+          "service": "KerbalAlarmClock",
+          "name": "AlarmAction"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe action that the alarm triggers.\n</summary>\n<remarks>\nAn alarm that plays a sound has the action <see cref=\"M:KerbalAlarmClock.AlarmAction.Custom\" />.\nSee <see cref=\"M:KerbalAlarmClock.Alarm.PlaySound\" />.\n</remarks>\n</doc>"
+      },
+      "Alarm_get_Enabled": {
+        "id": 3949777468,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm is enabled. A disabled alarm does not fire.\n</summary>\n</doc>"
+      },
+      "Alarm_get_ID": {
+        "id": 2843815609,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe unique identifier for the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Margin": {
+        "id": 2220540399,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "DOUBLE"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe number of seconds before the event that the alarm will fire.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Name": {
+        "id": 31720482,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe short name of the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Notes": {
+        "id": 2685765964,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe long description of the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_get_PlaySound": {
+        "id": 639764460,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm plays a sound when it fires.\n</summary>\n<remarks>\nAn alarm that plays a sound has the action <see cref=\"M:KerbalAlarmClock.AlarmAction.Custom\" />.\nSetting <see cref=\"M:KerbalAlarmClock.Alarm.Action\" /> to any other value turns the sound off.\n</remarks>\n</doc>"
+      },
+      "Alarm_get_Remaining": {
+        "id": 1446877472,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "DOUBLE"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe number of seconds until the alarm will fire.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Repeat": {
+        "id": 1950233385,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm will be repeated after it has fired.\nOnly has an effect for alarm types that support repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeat\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_get_RepeatPeriod": {
+        "id": 2239964374,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "DOUBLE"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe time delay to automatically create an alarm after it has fired.\nOnly has an effect for alarm types that support a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_get_SupportsRepeat": {
+        "id": 1762252320,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether this alarm's type supports repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.Repeat\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_get_SupportsRepeatPeriod": {
+        "id": 3040693138,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether this alarm's type supports a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.RepeatPeriod\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_get_Time": {
+        "id": 3838325530,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "DOUBLE"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe time at which the alarm will fire.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Triggered": {
+        "id": 2433817354,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm has fired. Remains true once the alarm has fired;\nstream this or use it in an event expression to react to the alarm\nfiring.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Type": {
+        "id": 59608276,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "ENUMERATION",
+          "service": "KerbalAlarmClock",
+          "name": "AlarmType"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe type of the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_get_Vessel": {
+        "id": 3968101467,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "Vessel"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe vessel that the alarm is attached to.\n</summary>\n</doc>"
+      },
+      "Alarm_get_XferOriginBody": {
+        "id": 2779397156,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "CelestialBody"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is departing from.\n</summary>\n</doc>"
+      },
+      "Alarm_get_XferTargetBody": {
+        "id": 3877845033,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "CelestialBody"
+        },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is arriving at.\n</summary>\n</doc>"
+      },
+      "Alarm_set_Action": {
+        "id": 4041864534,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "ENUMERATION",
+              "service": "KerbalAlarmClock",
+              "name": "AlarmAction"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe action that the alarm triggers.\n</summary>\n<remarks>\nAn alarm that plays a sound has the action <see cref=\"M:KerbalAlarmClock.AlarmAction.Custom\" />.\nSee <see cref=\"M:KerbalAlarmClock.Alarm.PlaySound\" />.\n</remarks>\n</doc>"
+      },
+      "Alarm_set_Enabled": {
+        "id": 864677575,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm is enabled. A disabled alarm does not fire.\n</summary>\n</doc>"
+      },
+      "Alarm_set_Margin": {
+        "id": 1640019728,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "DOUBLE"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe number of seconds before the event that the alarm will fire.\n</summary>\n</doc>"
+      },
+      "Alarm_set_Name": {
+        "id": 958350250,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe short name of the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_set_Notes": {
+        "id": 3699963018,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe long description of the alarm.\n</summary>\n</doc>"
+      },
+      "Alarm_set_PlaySound": {
+        "id": 1396104664,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm plays a sound when it fires.\n</summary>\n<remarks>\nAn alarm that plays a sound has the action <see cref=\"M:KerbalAlarmClock.AlarmAction.Custom\" />.\nSetting <see cref=\"M:KerbalAlarmClock.Alarm.Action\" /> to any other value turns the sound off.\n</remarks>\n</doc>"
+      },
+      "Alarm_set_Repeat": {
+        "id": 235057737,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the alarm will be repeated after it has fired.\nOnly has an effect for alarm types that support repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeat\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_set_RepeatPeriod": {
+        "id": 2075552561,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "DOUBLE"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe time delay to automatically create an alarm after it has fired.\nOnly has an effect for alarm types that support a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod\" />).\n</summary>\n</doc>"
+      },
+      "Alarm_set_Time": {
+        "id": 3579348862,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "DOUBLE"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe time at which the alarm will fire.\n</summary>\n</doc>"
+      },
+      "Alarm_set_Vessel": {
+        "id": 2748543587,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "Vessel"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe vessel that the alarm is attached to.\n</summary>\n</doc>"
+      },
+      "Alarm_set_XferOriginBody": {
+        "id": 3160166465,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "CelestialBody"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is departing from.\n</summary>\n</doc>"
+      },
+      "Alarm_set_XferTargetBody": {
+        "id": 2167673950,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "KerbalAlarmClock",
+              "name": "Alarm"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "CelestialBody"
+            }
+          }
+        ],
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
+        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is arriving at.\n</summary>\n</doc>"
+      },
       "AlarmsWithType": {
-        "id": 2,
+        "id": 2140180822,
         "parameters": [
           {
             "name": "type",
@@ -43,10 +973,21 @@
             }
           ]
         },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
         "documentation": "<doc>\n<summary>\nGet a list of alarms of the specified <paramref name=\"type\" />.\n</summary>\n<param name=\"type\">Type of alarm to return.</param>\n</doc>"
       },
       "CreateAlarm": {
-        "id": 3,
+        "id": 3906561953,
         "parameters": [
           {
             "name": "type",
@@ -74,18 +1015,21 @@
           "service": "KerbalAlarmClock",
           "name": "Alarm"
         },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
         "documentation": "<doc>\n<summary>\nCreate a new alarm and return it.\n</summary>\n<param name=\"type\">Type of the new alarm.</param>\n<param name=\"name\">Name of the new alarm.</param>\n<param name=\"ut\">Time at which the new alarm should trigger.</param>\n</doc>"
       },
-      "get_Available": {
-        "id": 4,
-        "parameters": [],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether Kerbal Alarm Clock is available.\n</summary>\n</doc>"
-      },
       "get_Alarms": {
-        "id": 5,
+        "id": 1321064488,
         "parameters": [],
         "return_type": {
           "code": "LIST",
@@ -97,594 +1041,37 @@
             }
           ]
         },
+        "game_scenes": [
+          "SPACE_CENTER",
+          "FLIGHT",
+          "TRACKING_STATION",
+          "EDITOR_VAB",
+          "EDITOR_SPH",
+          "ASTRONAUT_COMPLEX",
+          "MISSION_CONTROL",
+          "RESEARCH_AND_DEVELOPMENT",
+          "ADMINISTRATION"
+        ],
         "documentation": "<doc>\n<summary>\nA list of all the alarms.\n</summary>\n</doc>"
       },
-      "Alarm_Remove": {
-        "id": 6,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nRemoves the alarm. Any further use of this object throws an exception.\n</summary>\n<remarks>\nAny further use of this object throws an exception.\n</remarks>\n</doc>"
-      },
-      "Alarm_get_Action": {
-        "id": 7,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "ENUMERATION",
-          "service": "KerbalAlarmClock",
-          "name": "AlarmAction"
-        },
-        "documentation": "<doc>\n<summary>\nThe action that the alarm triggers.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Action": {
-        "id": 8,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "ENUMERATION",
-              "service": "KerbalAlarmClock",
-              "name": "AlarmAction"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe action that the alarm triggers.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Margin": {
-        "id": 9,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "DOUBLE"
-        },
-        "documentation": "<doc>\n<summary>\nThe number of seconds before the event that the alarm will fire.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Margin": {
-        "id": 10,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "DOUBLE"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe number of seconds before the event that the alarm will fire.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Time": {
-        "id": 11,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "DOUBLE"
-        },
-        "documentation": "<doc>\n<summary>\nThe time at which the alarm will fire.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Time": {
-        "id": 12,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "DOUBLE"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe time at which the alarm will fire.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Type": {
-        "id": 13,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "ENUMERATION",
-          "service": "KerbalAlarmClock",
-          "name": "AlarmType"
-        },
-        "documentation": "<doc>\n<summary>\nThe type of the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_get_ID": {
-        "id": 14,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "documentation": "<doc>\n<summary>\nThe unique identifier for the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Name": {
-        "id": 15,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "documentation": "<doc>\n<summary>\nThe short name of the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Name": {
-        "id": 16,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe short name of the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Notes": {
-        "id": 17,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "documentation": "<doc>\n<summary>\nThe long description of the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Notes": {
-        "id": 18,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe long description of the alarm.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Remaining": {
-        "id": 19,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "DOUBLE"
-        },
-        "documentation": "<doc>\n<summary>\nThe number of seconds until the alarm will fire.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Enabled": {
-        "id": 20,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
+      "get_Available": {
+        "id": 265274134,
+        "parameters": [],
         "return_type": {
           "code": "BOOL"
         },
-        "documentation": "<doc>\n<summary>\nWhether the alarm is enabled. A disabled alarm does not fire.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Enabled": {
-        "id": 21,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the alarm is enabled. A disabled alarm does not fire.\n</summary>\n</doc>"
-      },
-      "Alarm_get_PlaySound": {
-        "id": 22,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether the alarm plays a sound when it fires.\n</summary>\n</doc>"
-      },
-      "Alarm_set_PlaySound": {
-        "id": 23,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the alarm plays a sound when it fires.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Triggered": {
-        "id": 24,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether the alarm has fired. Remains true once the alarm has fired;\nstream this or use it in an event expression to react to the alarm\nfiring.\n</summary>\n</doc>"
-      },
-      "Alarm_get_Repeat": {
-        "id": 25,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether the alarm will be repeated after it has fired.\nOnly has an effect for alarm types that support repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeat\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_set_Repeat": {
-        "id": 26,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the alarm will be repeated after it has fired.\nOnly has an effect for alarm types that support repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeat\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_get_SupportsRepeat": {
-        "id": 27,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether this alarm's type supports repeating\n(see <see cref=\"M:KerbalAlarmClock.Alarm.Repeat\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_get_RepeatPeriod": {
-        "id": 28,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "DOUBLE"
-        },
-        "documentation": "<doc>\n<summary>\nThe time delay to automatically create an alarm after it has fired.\nOnly has an effect for alarm types that support a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_set_RepeatPeriod": {
-        "id": 29,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "DOUBLE"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe time delay to automatically create an alarm after it has fired.\nOnly has an effect for alarm types that support a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.SupportsRepeatPeriod\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_get_SupportsRepeatPeriod": {
-        "id": 30,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether this alarm's type supports a repeat period\n(see <see cref=\"M:KerbalAlarmClock.Alarm.RepeatPeriod\" />).\n</summary>\n</doc>"
-      },
-      "Alarm_get_Vessel": {
-        "id": 31,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "Vessel"
-        },
-        "documentation": "<doc>\n<summary>\nThe vessel that the alarm is attached to.\n</summary>\n</doc>"
-      },
-      "Alarm_set_Vessel": {
-        "id": 32,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "Vessel"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe vessel that the alarm is attached to.\n</summary>\n</doc>"
-      },
-      "Alarm_get_XferOriginBody": {
-        "id": 33,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "CelestialBody"
-        },
-        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is departing from.\n</summary>\n</doc>"
-      },
-      "Alarm_set_XferOriginBody": {
-        "id": 34,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "CelestialBody"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is departing from.\n</summary>\n</doc>"
-      },
-      "Alarm_get_XferTargetBody": {
-        "id": 35,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "CelestialBody"
-        },
-        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is arriving at.\n</summary>\n</doc>"
-      },
-      "Alarm_set_XferTargetBody": {
-        "id": 36,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "KerbalAlarmClock",
-              "name": "Alarm"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "CelestialBody"
-            }
-          }
-        ],
-        "documentation": "<doc>\n<summary>\nThe celestial body the vessel is arriving at.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nWhether Kerbal Alarm Clock is available.\n</summary>\n</doc>"
       }
     },
     "classes": {
       "Alarm": {
+        "id": 1467594483,
         "documentation": "<doc>\n<summary>\nRepresents an alarm. Obtained by calling\n<see cref=\"M:KerbalAlarmClock.Alarms\" />,\n<see cref=\"M:KerbalAlarmClock.AlarmWithName\" /> or\n<see cref=\"M:KerbalAlarmClock.AlarmsWithType\" />.\n</summary>\n</doc>"
       }
     },
     "enumerations": {
       "AlarmAction": {
+        "id": 2642665552,
         "documentation": "<doc>\n<summary>\nThe action performed by an alarm when it fires.\n</summary>\n</doc>",
         "values": [
           {
@@ -730,6 +1117,7 @@
         ]
       },
       "AlarmType": {
+        "id": 465921516,
         "documentation": "<doc>\n<summary>\nThe type of an alarm.\n</summary>\n</doc>",
         "values": [
           {

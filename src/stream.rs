@@ -1,17 +1,18 @@
-use std::{collections::HashMap, marker::PhantomData, sync::Arc};
-#[cfg(not(feature = "tokio"))]
 use std::{
-    sync::{Condvar, Mutex},
-    time::Duration,
+    collections::HashMap,
+    marker::PhantomData,
+    sync::{Arc, Mutex},
 };
+#[cfg(not(feature = "tokio"))]
+use std::{sync::Condvar, time::Duration};
 
 #[cfg(feature = "tokio")]
-use tokio::sync::{Mutex, Notify};
+use tokio::sync::Notify;
 
 use crate::{
-    client::Client,
+    client::{lock, Client},
     error::RpcError,
-    schema::{DecodeUntagged, ProcedureCall, ProcedureResult},
+    schema::{DecodeUntagged, ProcedureCall, ProcedureResult, StreamResult},
     services::krpc::KRPC,
     RpcType,
 };
@@ -42,111 +43,146 @@ pub struct Stream<T: RpcType + Send> {
     phantom: PhantomData<T>,
 }
 
-#[cfg(not(feature = "tokio"))]
-type StreamEntry = Arc<(Mutex<ProcedureResult>, Condvar)>;
-#[cfg(feature = "tokio")]
-type StreamEntry = Arc<(Mutex<ProcedureResult>, Notify)>;
+#[derive(Default)]
+struct Entry {
+    result: Option<ProcedureResult>,
+    updates: u64,
+}
+
+#[derive(Default)]
+struct Streams {
+    entries: HashMap<u64, Entry>,
+    closed: bool,
+}
+
+impl Streams {
+    fn newer(&self, id: u64, seen: u64) -> Option<Result<u64, RpcError>> {
+        match self.entries.get(&id) {
+            None => Some(Err(RpcError::StreamRemoved)),
+            Some(entry) if entry.updates > seen => Some(Ok(entry.updates)),
+            Some(_) if self.closed => Some(Err(RpcError::ConnectionClosed)),
+            Some(_) => None,
+        }
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct StreamWrangler {
-    streams: Mutex<HashMap<u64, StreamEntry>>,
+    streams: Mutex<Streams>,
+    #[cfg(not(feature = "tokio"))]
+    changed: Condvar,
+    #[cfg(feature = "tokio")]
+    changed: Notify,
 }
 
 impl StreamWrangler {
-    #[cfg(not(feature = "tokio"))]
-    pub fn insert(
-        &self,
-        id: u64,
-        procedure_result: ProcedureResult,
-    ) -> Result<(), RpcError> {
-        let mut map = self.streams.lock().unwrap();
-        let (lock, cvar) = { &*map.entry(id).or_default().clone() };
-
-        *lock.lock().unwrap() = procedure_result;
-        cvar.notify_one();
-
-        Ok(())
+    fn notify(&self) {
+        #[cfg(not(feature = "tokio"))]
+        self.changed.notify_all();
+        #[cfg(feature = "tokio")]
+        self.changed.notify_waiters();
     }
 
-    #[cfg(feature = "tokio")]
-    pub async fn insert(
-        &self,
-        id: u64,
-        procedure_result: ProcedureResult,
-    ) -> Result<(), RpcError> {
-        let mut map = self.streams.lock().await;
-        let (lock, cvar) =
-            { &*map.entry(id).or_insert_with(Default::default).clone() };
-
-        *lock.lock().await = procedure_result;
-        cvar.notify_one();
-
-        Ok(())
+    pub fn register(&self, id: u64) {
+        lock(&self.streams).entries.insert(id, Entry::default());
     }
 
-    #[cfg(not(feature = "tokio"))]
-    pub fn wait(&self, id: u64) {
-        let (lock, cvar) = {
-            let mut map = self.streams.lock().unwrap();
-            &*map.entry(id).or_default().clone()
-        };
-        let result = lock.lock().unwrap();
-        let _result = cvar.wait(result).unwrap();
+    pub fn update(&self, results: Vec<StreamResult>) {
+        {
+            let mut streams = lock(&self.streams);
+            for result in results {
+                let Some(entry) = streams.entries.get_mut(&result.id) else {
+                    continue;
+                };
+                if let Some(result) = result.result.into_option() {
+                    entry.result = Some(result);
+                    entry.updates += 1;
+                }
+            }
+        }
+        self.notify();
     }
 
-    #[cfg(not(feature = "tokio"))]
-    pub fn wait_timeout(&self, id: u64, dur: Duration) {
-        let (lock, cvar) = {
-            let mut map = self.streams.lock().unwrap();
-            &*map.entry(id).or_default().clone()
-        };
-        let result = lock.lock().unwrap();
-        let _result = cvar.wait_timeout(result, dur).unwrap();
-    }
-
-    #[cfg(feature = "tokio")]
-    pub async fn wait(&self, id: u64) {
-        let (_lock, cvar) = {
-            let mut map = self.streams.lock().await;
-            &*map.entry(id).or_insert_with(Default::default).clone()
-        };
-        cvar.notified().await;
-    }
-
-    #[cfg(not(feature = "tokio"))]
     pub fn remove(&self, id: u64) {
-        let mut map = self.streams.lock().unwrap();
-        map.remove(&id);
+        lock(&self.streams).entries.remove(&id);
+        self.notify();
     }
 
-    #[cfg(feature = "tokio")]
-    pub async fn remove(&self, id: u64) {
-        let mut map = self.streams.lock().await;
-        map.remove(&id);
+    pub fn close(&self) {
+        lock(&self.streams).closed = true;
+        self.notify();
     }
 
-    #[cfg(not(feature = "tokio"))]
+    pub fn updates(&self, id: u64) -> Result<u64, RpcError> {
+        lock(&self.streams)
+            .entries
+            .get(&id)
+            .map(|entry| entry.updates)
+            .ok_or(RpcError::StreamRemoved)
+    }
+
     pub fn get<T: DecodeUntagged>(
         &self,
         client: Arc<Client>,
         id: u64,
     ) -> Result<T, RpcError> {
-        let mut map = self.streams.lock().unwrap();
-        let (lock, _) = { &*map.entry(id).or_default().clone() };
-        let result = lock.lock().unwrap();
+        let result = lock(&self.streams)
+            .entries
+            .get(&id)
+            .ok_or(RpcError::StreamRemoved)?
+            .result
+            .clone()
+            .ok_or(RpcError::Client)?;
         result.decode(client)
     }
 
-    #[cfg(feature = "tokio")]
-    pub async fn get<T: DecodeUntagged>(
+    #[cfg(not(feature = "tokio"))]
+    pub fn wait(
         &self,
-        client: Arc<Client>,
         id: u64,
-    ) -> Result<T, RpcError> {
-        let mut map = self.streams.lock().await;
-        let (lock, _) =
-            { &*map.entry(id).or_insert_with(Default::default).clone() };
-        let result = lock.lock().await;
-        result.decode(client)
+        seen: u64,
+        timeout: Option<Duration>,
+    ) -> Result<Option<u64>, RpcError> {
+        let deadline =
+            timeout.map(|timeout| std::time::Instant::now() + timeout);
+        let mut streams = lock(&self.streams);
+        loop {
+            if let Some(updates) = streams.newer(id, seen) {
+                return updates.map(Some);
+            }
+            streams = match deadline {
+                None => self
+                    .changed
+                    .wait(streams)
+                    .unwrap_or_else(std::sync::PoisonError::into_inner),
+                Some(deadline) => {
+                    let remaining = deadline
+                        .saturating_duration_since(std::time::Instant::now());
+                    if remaining.is_zero() {
+                        return Ok(None);
+                    }
+                    self.changed
+                        .wait_timeout(streams, remaining)
+                        .unwrap_or_else(std::sync::PoisonError::into_inner)
+                        .0
+                }
+            };
+        }
+    }
+
+    #[cfg(feature = "tokio")]
+    pub async fn wait(&self, id: u64, seen: u64) -> Result<u64, RpcError> {
+        loop {
+            // Enabled before the check, so a change between
+            // the check and the await still wakes this task
+            let changed = self.changed.notified();
+            tokio::pin!(changed);
+            changed.as_mut().enable();
+            if let Some(updates) = lock(&self.streams).newer(id, seen) {
+                return updates;
+            }
+            changed.await;
+        }
     }
 }
 
@@ -157,15 +193,15 @@ impl<T: RpcType + Send> Stream<T> {
         call: ProcedureCall,
     ) -> Result<Self, RpcError> {
         let krpc = KRPC::new(client.clone());
-        let stream = krpc.add_stream(call)?;
-        client.await_stream(stream.id);
-
-        Ok(Self {
-            id: stream.id,
+        let id = krpc.add_stream(call)?;
+        let stream = Self {
+            id,
             krpc,
             client,
             phantom: PhantomData,
-        })
+        };
+        stream.client.streams().wait(id, 0, None)?;
+        Ok(stream)
     }
 
     #[cfg(feature = "tokio")]
@@ -174,15 +210,15 @@ impl<T: RpcType + Send> Stream<T> {
         call: ProcedureCall,
     ) -> Result<Self, RpcError> {
         let krpc = KRPC::new(client.clone());
-        let stream = krpc.add_stream(call).await?;
-        client.await_stream(stream.id).await;
-
-        Ok(Self {
-            id: stream.id,
+        let id = krpc.add_stream(call).await?;
+        let stream = Self {
+            id,
             krpc,
             client,
             phantom: PhantomData,
-        })
+        };
+        stream.client.streams().wait(id, 0).await?;
+        Ok(stream)
     }
 
     /// Set the update rate for this streaming procedure.
@@ -218,14 +254,17 @@ impl<T: RpcType + Send> Stream<T> {
     /// [get]: Stream::get
     #[cfg(feature = "tokio")]
     pub async fn get(&self) -> Result<T, RpcError> {
-        self.client.read_stream(self.id).await
+        self.client.read_stream(self.id)
     }
 
     /// Block the current thread of execution until this
     /// stream receives an update from the server.
     #[cfg(not(feature = "tokio"))]
     pub fn wait(&self) {
-        self.client.await_stream(self.id);
+        let streams = self.client.streams();
+        if let Ok(seen) = streams.updates(self.id) {
+            streams.wait(self.id, seen, None).ok();
+        }
     }
 
     /// Block the current thread of execution until this
@@ -233,14 +272,20 @@ impl<T: RpcType + Send> Stream<T> {
     /// timeout is reached.
     #[cfg(not(feature = "tokio"))]
     pub fn wait_timeout(&self, dur: Duration) {
-        self.client.await_stream_timeout(self.id, dur);
+        let streams = self.client.streams();
+        if let Ok(seen) = streams.updates(self.id) {
+            streams.wait(self.id, seen, Some(dur)).ok();
+        }
     }
 
     /// Block the current thread of execution until this
     /// stream receives an update from the server.
     #[cfg(feature = "tokio")]
     pub async fn wait(&self) {
-        self.client.await_stream(self.id).await;
+        let streams = self.client.streams();
+        if let Ok(seen) = streams.updates(self.id) {
+            streams.wait(self.id, seen).await.ok();
+        }
     }
 }
 
@@ -249,18 +294,17 @@ impl<T: RpcType + Send> Drop for Stream<T> {
     // panic if unable.
     #[cfg(not(feature = "tokio"))]
     fn drop(&mut self) {
+        self.client.streams().remove(self.id);
         self.krpc.remove_stream(self.id).ok();
-        self.client.remove_stream(self.id).ok();
     }
 
     #[cfg(feature = "tokio")]
     fn drop(&mut self) {
+        self.client.streams().remove(self.id);
         let krpc = self.krpc.clone();
-        let client = self.client.clone();
         let id = self.id;
         tokio::task::spawn(async move {
             krpc.remove_stream(id).await.ok();
-            client.remove_stream(id).await.ok();
         });
     }
 }

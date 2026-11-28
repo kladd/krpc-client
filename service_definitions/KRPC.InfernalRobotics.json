@@ -1,37 +1,10 @@
 {
   "InfernalRobotics": {
     "id": 4,
-    "documentation": "<doc>\n<summary>\nThis service provides functionality to interact with\n<a href=\"https://forum.kerbalspaceprogram.com/topic/184787-infernal-robotics-next/\">Infernal Robotics</a>.\n</summary>\n</doc>",
+    "documentation": "<doc>\n<summary>\nProvides functionality to interact with Infernal Robotics Next.\n</summary>\n</doc>",
     "procedures": {
-      "ServoGroups": {
-        "id": 1,
-        "parameters": [
-          {
-            "name": "vessel",
-            "type": {
-              "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "Vessel"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "LIST",
-          "types": [
-            {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          ]
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nA list of all the servo groups in the given <paramref name=\"vessel\" />.\n</summary>\n<remarks>\nWorks for any loaded vessel, not just the active one. Groups on a non-active vessel\nsupport movement and per-servo control, but not preset, key, speed-factor or\nexpanded state, which are only tracked by Infernal Robotics for the active vessel.\n</remarks>\n</doc>"
-      },
       "ServoGroupWithName": {
-        "id": 2,
+        "id": 352707851,
         "parameters": [
           {
             "name": "vessel",
@@ -59,1244 +32,93 @@
         ],
         "documentation": "<doc>\n<summary>\nReturns the servo group in the given <paramref name=\"vessel\" /> with the given <paramref name=\"name\" />,\nor <c>null</c> if none exists. If multiple servo groups have the same name, only one of them is returned.\n</summary>\n<param name=\"vessel\">Vessel to check.</param>\n<param name=\"name\">Name of servo group to find.</param>\n</doc>"
       },
-      "ServoWithName": {
-        "id": 3,
-        "parameters": [
-          {
-            "name": "vessel",
-            "type": {
-              "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "Vessel"
-            }
-          },
-          {
-            "name": "name",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "InfernalRobotics",
-          "name": "Servo",
-          "nullable": true
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nReturns the servo in the given <paramref name=\"vessel\" /> with the given <paramref name=\"name\" /> or\n<c>null</c> if none exists. If multiple servos have the same name, only one of them is returned.\n</summary>\n<param name=\"vessel\">Vessel to check.</param>\n<param name=\"name\">Name of the servo to find.</param>\n</doc>"
-      },
-      "get_Available": {
-        "id": 4,
-        "parameters": [],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nWhether Infernal Robotics is installed.\n</summary>\n</doc>"
-      },
-      "get_Ready": {
-        "id": 5,
-        "parameters": [],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether Infernal Robotics API is ready.\n</summary>\n</doc>"
-      },
-      "Servo_MoveRight": {
-        "id": 6,
+      "ServoGroup_MoveCenter": {
+        "id": 438696749,
         "parameters": [
           {
             "name": "this",
             "type": {
               "code": "CLASS",
               "service": "InfernalRobotics",
-              "name": "Servo"
+              "name": "ServoGroup"
             }
           }
         ],
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nMoves the servo to the right.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the center.\n</summary>\n</doc>"
       },
-      "Servo_MoveLeft": {
-        "id": 7,
+      "ServoGroup_MoveLeft": {
+        "id": 3001224352,
         "parameters": [
           {
             "name": "this",
             "type": {
               "code": "CLASS",
               "service": "InfernalRobotics",
-              "name": "Servo"
+              "name": "ServoGroup"
             }
           }
         ],
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nMoves the servo to the left.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the left.\n</summary>\n</doc>"
       },
-      "Servo_MoveCenter": {
-        "id": 8,
+      "ServoGroup_MoveNextPreset": {
+        "id": 2034872076,
         "parameters": [
           {
             "name": "this",
             "type": {
               "code": "CLASS",
               "service": "InfernalRobotics",
-              "name": "Servo"
+              "name": "ServoGroup"
             }
           }
         ],
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nMoves the servo to the center.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the next preset.\n</summary>\n</doc>"
       },
-      "Servo_MoveTo": {
-        "id": 9,
+      "ServoGroup_MovePrevPreset": {
+        "id": 1528714584,
         "parameters": [
           {
             "name": "this",
             "type": {
               "code": "CLASS",
               "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "position",
-            "type": {
-              "code": "FLOAT"
-            }
-          },
-          {
-            "name": "speed",
-            "type": {
-              "code": "FLOAT"
+              "name": "ServoGroup"
             }
           }
         ],
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nMoves the servo to <paramref name=\"position\" /> and sets the\nspeed multiplier to <paramref name=\"speed\" />.\n</summary>\n<param name=\"position\">The position to move the servo to.</param>\n<param name=\"speed\">Speed multiplier for the movement.</param>\n</doc>"
+        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the previous preset.\n</summary>\n</doc>"
       },
-      "Servo_Stop": {
-        "id": 10,
+      "ServoGroup_MoveRight": {
+        "id": 1714110431,
         "parameters": [
           {
             "name": "this",
             "type": {
               "code": "CLASS",
               "service": "InfernalRobotics",
-              "name": "Servo"
+              "name": "ServoGroup"
             }
           }
         ],
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nStops the servo.\n</summary>\n</doc>"
-      },
-      "Servo_AddPreset": {
-        "id": 11,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "position",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nAdds a preset position to the servo.\n</summary>\n<param name=\"position\">The position of the preset.</param>\n</doc>"
-      },
-      "Servo_RemovePresetAt": {
-        "id": 12,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "index",
-            "type": {
-              "code": "SINT32"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nRemoves the preset position at the given index.\n</summary>\n<param name=\"index\">The index of the preset to remove.</param>\n</doc>"
-      },
-      "Servo_SortPresets": {
-        "id": 13,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nSorts the preset positions of the servo into ascending order.\n</summary>\n</doc>"
-      },
-      "Servo_get_Name": {
-        "id": 14,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe name of the servo.\n</summary>\n</doc>"
-      },
-      "Servo_set_Name": {
-        "id": 15,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe name of the servo.\n</summary>\n</doc>"
-      },
-      "Servo_get_UID": {
-        "id": 16,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "UINT32"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe unique identifier of the servo.\n</summary>\n</doc>"
-      },
-      "Servo_get_Part": {
-        "id": 17,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "Part"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe part containing the servo.\n</summary>\n</doc>"
-      },
-      "Servo_get_Mode": {
-        "id": 18,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "ENUMERATION",
-          "service": "InfernalRobotics",
-          "name": "ServoMode"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the part acts as a servo or a rotor.\n</summary>\n</doc>"
-      },
-      "Servo_set_Highlight": {
-        "id": 19,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo should be highlighted in-game.\n</summary>\n</doc>"
-      },
-      "Servo_get_Position": {
-        "id": 20,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe position of the servo.\n</summary>\n</doc>"
-      },
-      "Servo_get_MinConfigPosition": {
-        "id": 21,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the part configuration.\n</summary>\n</doc>"
-      },
-      "Servo_get_MaxConfigPosition": {
-        "id": 22,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the part configuration.\n</summary>\n</doc>"
-      },
-      "Servo_get_MinPosition": {
-        "id": 23,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_set_MinPosition": {
-        "id": 24,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_get_MaxPosition": {
-        "id": 25,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_set_MaxPosition": {
-        "id": 26,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_get_ConfigSpeed": {
-        "id": 27,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the part configuration.\n</summary>\n</doc>"
-      },
-      "Servo_get_Speed": {
-        "id": 28,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_set_Speed": {
-        "id": 29,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
-      },
-      "Servo_get_CurrentSpeed": {
-        "id": 30,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe current speed at which the servo is moving.\n</summary>\n</doc>"
-      },
-      "Servo_get_Acceleration": {
-        "id": 31,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe current speed multiplier set in the UI.\n</summary>\n</doc>"
-      },
-      "Servo_set_Acceleration": {
-        "id": 32,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe current speed multiplier set in the UI.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsMoving": {
-        "id": 33,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo is moving.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsFreeMoving": {
-        "id": 34,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo is freely moving.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsLocked": {
-        "id": 35,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo is locked.\n</summary>\n</doc>"
-      },
-      "Servo_set_IsLocked": {
-        "id": 36,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo is locked.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsAxisInverted": {
-        "id": 37,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servos axis is inverted.\n</summary>\n</doc>"
-      },
-      "Servo_set_IsAxisInverted": {
-        "id": 38,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servos axis is inverted.\n</summary>\n</doc>"
-      },
-      "Servo_get_TargetPosition": {
-        "id": 39,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe target position the servo is moving towards.\n</summary>\n</doc>"
-      },
-      "Servo_get_TargetSpeed": {
-        "id": 40,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe target speed the servo is moving at.\n</summary>\n</doc>"
-      },
-      "Servo_get_CommandedPosition": {
-        "id": 41,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe position the servo is currently being commanded to move to.\n</summary>\n</doc>"
-      },
-      "Servo_get_DefaultPosition": {
-        "id": 42,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe default (built) position of the servo.\n</summary>\n</doc>"
-      },
-      "Servo_get_ForceLimit": {
-        "id": 43,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe force limit of the servo, as a percentage of the maximum force.\n</summary>\n</doc>"
-      },
-      "Servo_set_ForceLimit": {
-        "id": 44,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe force limit of the servo, as a percentage of the maximum force.\n</summary>\n</doc>"
-      },
-      "Servo_get_MaxForce": {
-        "id": 45,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum force the servo can generate.\n</summary>\n</doc>"
-      },
-      "Servo_get_MaxAcceleration": {
-        "id": 46,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum acceleration the servo can achieve.\n</summary>\n</doc>"
-      },
-      "Servo_get_MaxSpeed": {
-        "id": 47,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe maximum speed the servo can achieve.\n</summary>\n</doc>"
-      },
-      "Servo_get_ElectricChargeRequired": {
-        "id": 48,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe rate at which the servo consumes electric charge, in units per second, when moving.\n</summary>\n</doc>"
-      },
-      "Servo_get_SpringPower": {
-        "id": 49,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe strength of the servo's spring, when it has one.\n</summary>\n</doc>"
-      },
-      "Servo_set_SpringPower": {
-        "id": 50,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe strength of the servo's spring, when it has one.\n</summary>\n</doc>"
-      },
-      "Servo_get_DampingPower": {
-        "id": 51,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe strength of the servo's damping.\n</summary>\n</doc>"
-      },
-      "Servo_set_DampingPower": {
-        "id": 52,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe strength of the servo's damping.\n</summary>\n</doc>"
-      },
-      "Servo_get_RotorAcceleration": {
-        "id": 53,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe acceleration of the servo when operating as a rotor.\n</summary>\n</doc>"
-      },
-      "Servo_set_RotorAcceleration": {
-        "id": 54,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe acceleration of the servo when operating as a rotor.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsLimited": {
-        "id": 55,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo's range of movement is limited to the configured minimum and\nmaximum positions.\n</summary>\n</doc>"
-      },
-      "Servo_set_IsLimited": {
-        "id": 56,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo's range of movement is limited to the configured minimum and\nmaximum positions.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsRotational": {
-        "id": 57,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo moves rotationally (as opposed to linearly).\n</summary>\n</doc>"
-      },
-      "Servo_get_IsServo": {
-        "id": 58,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the part is operating as a servo (rather than a rotor).\n</summary>\n</doc>"
-      },
-      "Servo_get_CanHaveLimits": {
-        "id": 59,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo can have its range of movement limited.\n</summary>\n</doc>"
-      },
-      "Servo_get_HasSpring": {
-        "id": 60,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo has a spring.\n</summary>\n</doc>"
-      },
-      "Servo_get_IsRunning": {
-        "id": 61,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the servo is running, when operating as a rotor.\n</summary>\n</doc>"
-      },
-      "Servo_get_PresetPositions": {
-        "id": 62,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "Servo"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "LIST",
-          "types": [
-            {
-              "code": "FLOAT"
-            }
-          ]
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe list of preset positions configured for the servo.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the right.\n</summary>\n</doc>"
       },
       "ServoGroup_ServoWithName": {
-        "id": 63,
+        "id": 4279080952,
         "parameters": [
           {
             "name": "this",
@@ -1324,93 +146,8 @@
         ],
         "documentation": "<doc>\n<summary>\nReturns the servo with the given <paramref name=\"name\" /> from this group,\nor <c>null</c> if none exists.\n</summary>\n<param name=\"name\">Name of servo to find.</param>\n</doc>"
       },
-      "ServoGroup_MoveRight": {
-        "id": 64,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the right.\n</summary>\n</doc>"
-      },
-      "ServoGroup_MoveLeft": {
-        "id": 65,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the left.\n</summary>\n</doc>"
-      },
-      "ServoGroup_MoveCenter": {
-        "id": 66,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the center.\n</summary>\n</doc>"
-      },
-      "ServoGroup_MoveNextPreset": {
-        "id": 67,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the next preset.\n</summary>\n</doc>"
-      },
-      "ServoGroup_MovePrevPreset": {
-        "id": 68,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nMoves all of the servos in the group to the previous preset.\n</summary>\n</doc>"
-      },
       "ServoGroup_Stop": {
-        "id": 69,
+        "id": 2225427543,
         "parameters": [
           {
             "name": "this",
@@ -1426,265 +163,8 @@
         ],
         "documentation": "<doc>\n<summary>\nStops the servos in the group.\n</summary>\n</doc>"
       },
-      "ServoGroup_get_Name": {
-        "id": 70,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe name of the group.\n</summary>\n<remarks>\nRenaming a group renames it for every servo in it. This object identifies the\ngroup by its name, so a rename destroys every object for the group, including the\none the rename was made through. Obtain the group again under the new name.\n</remarks>\n</doc>"
-      },
-      "ServoGroup_set_Name": {
-        "id": 71,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe name of the group.\n</summary>\n<remarks>\nRenaming a group renames it for every servo in it. This object identifies the\ngroup by its name, so a rename destroys every object for the group, including the\none the rename was made through. Obtain the group again under the new name.\n</remarks>\n</doc>"
-      },
-      "ServoGroup_get_ForwardKey": {
-        "id": 72,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"forward\" key for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_set_ForwardKey": {
-        "id": 73,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"forward\" key for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_get_ReverseKey": {
-        "id": 74,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "STRING"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"reverse\" key for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_set_ReverseKey": {
-        "id": 75,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "STRING"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"reverse\" key for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_get_Speed": {
-        "id": 76,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "FLOAT"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe speed multiplier for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_set_Speed": {
-        "id": 77,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "FLOAT"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe speed multiplier for the group.\n</summary>\n</doc>"
-      },
-      "ServoGroup_get_Expanded": {
-        "id": 78,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the group is expanded in the InfernalRobotics UI.\n</summary>\n</doc>"
-      },
-      "ServoGroup_set_Expanded": {
-        "id": 79,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
-          }
-        ],
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nWhether the group is expanded in the InfernalRobotics UI.\n</summary>\n</doc>"
-      },
-      "ServoGroup_get_Vessel": {
-        "id": 80,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "Vessel"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe vessel the group belongs to.\n</summary>\n</doc>"
-      },
-      "ServoGroup_get_MovingDirection": {
-        "id": 81,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "InfernalRobotics",
-              "name": "ServoGroup"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "SINT32"
-        },
-        "game_scenes": [
-          "FLIGHT"
-        ],
-        "documentation": "<doc>\n<summary>\nThe direction the group is currently moving in: -1 for reverse, 0 for stopped\nand 1 for forward.\n</summary>\n</doc>"
-      },
       "ServoGroup_get_AdvancedMode": {
-        "id": 82,
+        "id": 3341573602,
         "parameters": [
           {
             "name": "this",
@@ -1703,8 +183,8 @@
         ],
         "documentation": "<doc>\n<summary>\nWhether the group is in advanced mode.\n</summary>\n</doc>"
       },
-      "ServoGroup_set_AdvancedMode": {
-        "id": 83,
+      "ServoGroup_get_BuildAid": {
+        "id": 1562799785,
         "parameters": [
           {
             "name": "this",
@@ -1713,21 +193,18 @@
               "service": "InfernalRobotics",
               "name": "ServoGroup"
             }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
           }
         ],
+        "return_type": {
+          "code": "BOOL"
+        },
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nWhether the group is in advanced mode.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nWhether the build aid is enabled for the group.\n</summary>\n</doc>"
       },
       "ServoGroup_get_ElectricChargeRequired": {
-        "id": 84,
+        "id": 673838456,
         "parameters": [
           {
             "name": "this",
@@ -1746,8 +223,8 @@
         ],
         "documentation": "<doc>\n<summary>\nThe total rate at which the servos in the group consume electric charge, in units\nper second, when moving.\n</summary>\n</doc>"
       },
-      "ServoGroup_get_BuildAid": {
-        "id": 85,
+      "ServoGroup_get_Expanded": {
+        "id": 869697578,
         "parameters": [
           {
             "name": "this",
@@ -1764,10 +241,10 @@
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nWhether the build aid is enabled for the group.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nWhether the group is expanded in the InfernalRobotics UI.\n</summary>\n</doc>"
       },
-      "ServoGroup_set_BuildAid": {
-        "id": 86,
+      "ServoGroup_get_ForwardKey": {
+        "id": 1063108467,
         "parameters": [
           {
             "name": "this",
@@ -1776,21 +253,18 @@
               "service": "InfernalRobotics",
               "name": "ServoGroup"
             }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
           }
         ],
+        "return_type": {
+          "code": "STRING"
+        },
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nWhether the build aid is enabled for the group.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"forward\" key for the group.\n</summary>\n</doc>"
       },
       "ServoGroup_get_IKActive": {
-        "id": 87,
+        "id": 3168774942,
         "parameters": [
           {
             "name": "this",
@@ -1809,8 +283,8 @@
         ],
         "documentation": "<doc>\n<summary>\nWhether inverse kinematics is active for the group.\n</summary>\n</doc>"
       },
-      "ServoGroup_set_IKActive": {
-        "id": 88,
+      "ServoGroup_get_MovingDirection": {
+        "id": 2105874821,
         "parameters": [
           {
             "name": "this",
@@ -1819,21 +293,85 @@
               "service": "InfernalRobotics",
               "name": "ServoGroup"
             }
-          },
-          {
-            "name": "value",
-            "type": {
-              "code": "BOOL"
-            }
           }
         ],
+        "return_type": {
+          "code": "SINT32"
+        },
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nWhether inverse kinematics is active for the group.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nThe direction the group is currently moving in: -1 for reverse, 0 for stopped\nand 1 for forward.\n</summary>\n</doc>"
+      },
+      "ServoGroup_get_Name": {
+        "id": 3061455257,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe name of the group.\n</summary>\n<remarks>\nRenaming a group renames it for every servo in it. This object identifies the\ngroup by its name, so a rename destroys every object for the group, including the\none the rename was made through. Obtain the group again under the new name.\n</remarks>\n</doc>"
+      },
+      "ServoGroup_get_Parts": {
+        "id": 64733683,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "LIST",
+          "types": [
+            {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "Part"
+            }
+          ]
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe parts containing the servos in the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_get_ReverseKey": {
+        "id": 1506829137,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"reverse\" key for the group.\n</summary>\n</doc>"
       },
       "ServoGroup_get_Servos": {
-        "id": 89,
+        "id": 4228090886,
         "parameters": [
           {
             "name": "this",
@@ -1859,8 +397,8 @@
         ],
         "documentation": "<doc>\n<summary>\nThe servos that are in the group.\n</summary>\n</doc>"
       },
-      "ServoGroup_get_Parts": {
-        "id": 90,
+      "ServoGroup_get_Speed": {
+        "id": 1228821781,
         "parameters": [
           {
             "name": "this",
@@ -1872,31 +410,1485 @@
           }
         ],
         "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe speed multiplier for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_get_Vessel": {
+        "id": 1956555152,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "Vessel"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe vessel the group belongs to.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_AdvancedMode": {
+        "id": 1930089646,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the group is in advanced mode.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_BuildAid": {
+        "id": 2429125722,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the build aid is enabled for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_Expanded": {
+        "id": 1079676074,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the group is expanded in the InfernalRobotics UI.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_ForwardKey": {
+        "id": 1770025396,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"forward\" key for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_IKActive": {
+        "id": 2059317225,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether inverse kinematics is active for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_Name": {
+        "id": 4115263237,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe name of the group.\n</summary>\n<remarks>\nRenaming a group renames it for every servo in it. This object identifies the\ngroup by its name, so a rename destroys every object for the group, including the\none the rename was made through. Obtain the group again under the new name.\n</remarks>\n</doc>"
+      },
+      "ServoGroup_set_ReverseKey": {
+        "id": 2069548739,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe key assigned to be the \"reverse\" key for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroup_set_Speed": {
+        "id": 1569974175,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe speed multiplier for the group.\n</summary>\n</doc>"
+      },
+      "ServoGroups": {
+        "id": 2626060439,
+        "parameters": [
+          {
+            "name": "vessel",
+            "type": {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "Vessel"
+            }
+          }
+        ],
+        "return_type": {
           "code": "LIST",
           "types": [
             {
               "code": "CLASS",
-              "service": "SpaceCenter",
-              "name": "Part"
+              "service": "InfernalRobotics",
+              "name": "ServoGroup"
             }
           ]
         },
         "game_scenes": [
           "FLIGHT"
         ],
-        "documentation": "<doc>\n<summary>\nThe parts containing the servos in the group.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nA list of all the servo groups in the given <paramref name=\"vessel\" />.\n</summary>\n<remarks>\nWorks for any loaded vessel, not just the active one. Groups on a non-active vessel\nsupport movement and per-servo control, but not preset, key, speed-factor or\nexpanded state, which are only tracked by Infernal Robotics for the active vessel.\n</remarks>\n</doc>"
+      },
+      "ServoWithName": {
+        "id": 1366967805,
+        "parameters": [
+          {
+            "name": "vessel",
+            "type": {
+              "code": "CLASS",
+              "service": "SpaceCenter",
+              "name": "Vessel"
+            }
+          },
+          {
+            "name": "name",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "InfernalRobotics",
+          "name": "Servo",
+          "nullable": true
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nReturns the servo in the given <paramref name=\"vessel\" /> with the given <paramref name=\"name\" /> or\n<c>null</c> if none exists. If multiple servos have the same name, only one of them is returned.\n</summary>\n<param name=\"vessel\">Vessel to check.</param>\n<param name=\"name\">Name of the servo to find.</param>\n</doc>"
+      },
+      "Servo_AddPreset": {
+        "id": 1259995786,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "position",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nAdds a preset position to the servo.\n</summary>\n<param name=\"position\">The position of the preset.</param>\n</doc>"
+      },
+      "Servo_MoveCenter": {
+        "id": 588500457,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nMoves the servo to the center.\n</summary>\n</doc>"
+      },
+      "Servo_MoveLeft": {
+        "id": 2517376430,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nMoves the servo to the left.\n</summary>\n</doc>"
+      },
+      "Servo_MoveRight": {
+        "id": 3390522426,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nMoves the servo to the right.\n</summary>\n</doc>"
+      },
+      "Servo_MoveTo": {
+        "id": 2097771625,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "position",
+            "type": {
+              "code": "FLOAT"
+            }
+          },
+          {
+            "name": "speed",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nMoves the servo to <paramref name=\"position\" /> and sets the\nspeed multiplier to <paramref name=\"speed\" />.\n</summary>\n<param name=\"position\">The position to move the servo to.</param>\n<param name=\"speed\">Speed multiplier for the movement.</param>\n</doc>"
+      },
+      "Servo_RemovePresetAt": {
+        "id": 2669927657,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "index",
+            "type": {
+              "code": "SINT32"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nRemoves the preset position at the given index.\n</summary>\n<param name=\"index\">The index of the preset to remove.</param>\n</doc>"
+      },
+      "Servo_SortPresets": {
+        "id": 3069060024,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nSorts the preset positions of the servo into ascending order.\n</summary>\n</doc>"
+      },
+      "Servo_Stop": {
+        "id": 2301030995,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nStops the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_Acceleration": {
+        "id": 974763055,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe current speed multiplier set in the UI.\n</summary>\n</doc>"
+      },
+      "Servo_get_CanHaveLimits": {
+        "id": 2053166385,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo can have its range of movement limited.\n</summary>\n</doc>"
+      },
+      "Servo_get_CommandedPosition": {
+        "id": 2350751431,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe position the servo is currently being commanded to move to.\n</summary>\n</doc>"
+      },
+      "Servo_get_ConfigSpeed": {
+        "id": 848558888,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the part configuration.\n</summary>\n</doc>"
+      },
+      "Servo_get_CurrentSpeed": {
+        "id": 2347585647,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe current speed at which the servo is moving.\n</summary>\n</doc>"
+      },
+      "Servo_get_DampingPower": {
+        "id": 3999812557,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe strength of the servo's damping.\n</summary>\n</doc>"
+      },
+      "Servo_get_DefaultPosition": {
+        "id": 1964964253,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe default (built) position of the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_ElectricChargeRequired": {
+        "id": 11959453,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe rate at which the servo consumes electric charge, in <unit>units/s</unit>,\nwhen moving.\n</summary>\n</doc>"
+      },
+      "Servo_get_ForceLimit": {
+        "id": 391278425,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe force limit of the servo, as a percentage of the maximum force.\n</summary>\n</doc>"
+      },
+      "Servo_get_HasSpring": {
+        "id": 589005576,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo has a spring.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsAxisInverted": {
+        "id": 3581214018,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servos axis is inverted.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsFreeMoving": {
+        "id": 3372340485,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo is freely moving.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsLimited": {
+        "id": 425118225,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo's range of movement is limited to the configured minimum and\nmaximum positions.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsLocked": {
+        "id": 2568247240,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo is locked.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsMoving": {
+        "id": 91202634,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo is moving.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsRotational": {
+        "id": 3192788824,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo moves rotationally (as opposed to linearly).\n</summary>\n</doc>"
+      },
+      "Servo_get_IsRunning": {
+        "id": 1370115411,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo is running, when operating as a rotor.\n</summary>\n</doc>"
+      },
+      "Servo_get_IsServo": {
+        "id": 3078908650,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the part is operating as a servo (rather than a rotor).\n</summary>\n</doc>"
+      },
+      "Servo_get_MaxAcceleration": {
+        "id": 502461060,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum acceleration the servo can achieve.\n</summary>\n</doc>"
+      },
+      "Servo_get_MaxConfigPosition": {
+        "id": 153204740,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the part configuration.\n</summary>\n</doc>"
+      },
+      "Servo_get_MaxForce": {
+        "id": 3644066586,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum force the servo can generate.\n</summary>\n</doc>"
+      },
+      "Servo_get_MaxPosition": {
+        "id": 2047312465,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_get_MaxSpeed": {
+        "id": 3323642841,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum speed the servo can achieve.\n</summary>\n</doc>"
+      },
+      "Servo_get_MinConfigPosition": {
+        "id": 1715864710,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the part configuration.\n</summary>\n</doc>"
+      },
+      "Servo_get_MinPosition": {
+        "id": 1550368659,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_get_Mode": {
+        "id": 3588737877,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "ENUMERATION",
+          "service": "InfernalRobotics",
+          "name": "ServoMode"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the part acts as a servo or a rotor.\n</summary>\n</doc>"
+      },
+      "Servo_get_Name": {
+        "id": 1904550896,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "STRING"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe name of the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_Part": {
+        "id": 3317331224,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "Part"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe part containing the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_Position": {
+        "id": 70498365,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe position of the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_PresetPositions": {
+        "id": 549902551,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "LIST",
+          "types": [
+            {
+              "code": "FLOAT"
+            }
+          ]
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe list of preset positions configured for the servo.\n</summary>\n</doc>"
+      },
+      "Servo_get_RotorAcceleration": {
+        "id": 1603225232,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe acceleration of the servo when operating as a rotor.\n</summary>\n</doc>"
+      },
+      "Servo_get_Speed": {
+        "id": 3030403734,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_get_SpringPower": {
+        "id": 3189473273,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe strength of the servo's spring, when it has one.\n</summary>\n</doc>"
+      },
+      "Servo_get_TargetPosition": {
+        "id": 1546220084,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe target position the servo is moving towards.\n</summary>\n</doc>"
+      },
+      "Servo_get_TargetSpeed": {
+        "id": 1707372558,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "FLOAT"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe target speed the servo is moving at.\n</summary>\n</doc>"
+      },
+      "Servo_get_UID": {
+        "id": 3691048095,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "UINT32"
+        },
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe unique identifier of the servo.\n</summary>\n</doc>"
+      },
+      "Servo_set_Acceleration": {
+        "id": 790962151,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe current speed multiplier set in the UI.\n</summary>\n</doc>"
+      },
+      "Servo_set_DampingPower": {
+        "id": 2652306403,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe strength of the servo's damping.\n</summary>\n</doc>"
+      },
+      "Servo_set_ForceLimit": {
+        "id": 3761137458,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe force limit of the servo, as a percentage of the maximum force.\n</summary>\n</doc>"
+      },
+      "Servo_set_Highlight": {
+        "id": 179174207,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo should be highlighted in-game.\n</summary>\n</doc>"
+      },
+      "Servo_set_IsAxisInverted": {
+        "id": 3895546170,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servos axis is inverted.\n</summary>\n</doc>"
+      },
+      "Servo_set_IsLimited": {
+        "id": 20410079,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo's range of movement is limited to the configured minimum and\nmaximum positions.\n</summary>\n</doc>"
+      },
+      "Servo_set_IsLocked": {
+        "id": 2080711035,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "BOOL"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nWhether the servo is locked.\n</summary>\n</doc>"
+      },
+      "Servo_set_MaxPosition": {
+        "id": 1590559007,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe maximum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_set_MinPosition": {
+        "id": 1951393399,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe minimum position of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_set_Name": {
+        "id": 103797212,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "STRING"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe name of the servo.\n</summary>\n</doc>"
+      },
+      "Servo_set_RotorAcceleration": {
+        "id": 3912208718,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe acceleration of the servo when operating as a rotor.\n</summary>\n</doc>"
+      },
+      "Servo_set_Speed": {
+        "id": 2321726807,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe speed multiplier of the servo, specified by the in-game tweak menu.\n</summary>\n</doc>"
+      },
+      "Servo_set_SpringPower": {
+        "id": 4188709360,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "InfernalRobotics",
+              "name": "Servo"
+            }
+          },
+          {
+            "name": "value",
+            "type": {
+              "code": "FLOAT"
+            }
+          }
+        ],
+        "game_scenes": [
+          "FLIGHT"
+        ],
+        "documentation": "<doc>\n<summary>\nThe strength of the servo's spring, when it has one.\n</summary>\n</doc>"
+      },
+      "get_Available": {
+        "id": 265274134,
+        "parameters": [],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "documentation": "<doc>\n<summary>\nWhether Infernal Robotics is installed.\n</summary>\n</doc>"
       }
     },
     "classes": {
       "Servo": {
+        "id": 2600283206,
         "documentation": "<doc>\n<summary>\nRepresents a servo. Obtained using\n<see cref=\"M:InfernalRobotics.ServoGroup.Servos\" />,\n<see cref=\"M:InfernalRobotics.ServoGroup.ServoWithName\" />\nor <see cref=\"M:InfernalRobotics.ServoWithName\" />.\n</summary>\n</doc>"
       },
       "ServoGroup": {
+        "id": 495794600,
         "documentation": "<doc>\n<summary>\nA group of servos, obtained by calling <see cref=\"M:InfernalRobotics.ServoGroups\" />\nor <see cref=\"M:InfernalRobotics.ServoGroupWithName\" />. Represents the \"Servo Groups\"\nin the InfernalRobotics UI.\n</summary>\n</doc>"
       }
     },
     "enumerations": {
       "ServoMode": {
+        "id": 2250324114,
         "documentation": "<doc>\n<summary>\nThe mode a servo is operating in. See <see cref=\"M:InfernalRobotics.Servo.Mode\" />.\n</summary>\n</doc>",
         "values": [
           {

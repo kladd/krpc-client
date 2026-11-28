@@ -1,10 +1,10 @@
 {
   "LIDAR": {
     "id": 10,
-    "documentation": "<doc>\n<summary>\nLaserDist service.\n</summary>\n</doc>",
+    "documentation": "<doc>\n<summary>\nProvides functionality to interact with the LiDAR mod.\n</summary>\n</doc>",
     "procedures": {
       "Laser": {
-        "id": 1,
+        "id": 1766711096,
         "parameters": [
           {
             "name": "part",
@@ -20,37 +20,10 @@
           "service": "LIDAR",
           "name": "Laser"
         },
-        "documentation": "<doc>\n<summary>\nGet a LaserDist part.\n</summary>\n</doc>"
-      },
-      "get_Available": {
-        "id": 2,
-        "parameters": [],
-        "return_type": {
-          "code": "BOOL"
-        },
-        "documentation": "<doc>\n<summary>\nCheck if the LaserDist API is available.\n</summary>\n</doc>"
-      },
-      "Laser_get_Part": {
-        "id": 3,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "LIDAR",
-              "name": "Laser"
-            }
-          }
-        ],
-        "return_type": {
-          "code": "CLASS",
-          "service": "SpaceCenter",
-          "name": "Part"
-        },
-        "documentation": "<doc>\n<summary>\nGet the part containing this LiDAR.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nGet the LiDAR on a part.\n</summary>\n</doc>"
       },
       "Laser_get_Cloud": {
-        "id": 4,
+        "id": 2578323427,
         "parameters": [
           {
             "name": "this",
@@ -70,15 +43,47 @@
           ]
         },
         "documentation": "<doc>\n<summary>\nGet the point cloud from the LiDAR.\nReturns an empty list on failure.\n</summary>\n</doc>"
+      },
+      "Laser_get_Part": {
+        "id": 1723235999,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "LIDAR",
+              "name": "Laser"
+            }
+          }
+        ],
+        "return_type": {
+          "code": "CLASS",
+          "service": "SpaceCenter",
+          "name": "Part"
+        },
+        "documentation": "<doc>\n<summary>\nGet the part containing this LiDAR.\n</summary>\n</doc>"
+      },
+      "get_Available": {
+        "id": 265274134,
+        "parameters": [],
+        "return_type": {
+          "code": "BOOL"
+        },
+        "documentation": "<doc>\n<summary>\nWhether the LiDAR mod is installed.\n</summary>\n</doc>"
       }
     },
     "classes": {
       "Laser": {
-        "documentation": "<doc>\n<summary>\nA LaserDist laser.\n</summary>\n</doc>"
+        "id": 1766711096,
+        "documentation": "<doc>\n<summary>\nA LiDAR. Obtained by calling <see cref=\"M:LIDAR.Laser\" />.\n</summary>\n</doc>",
+        "deprecated": true,
+        "deprecated_reason": "Use <see cref=\"M:SpaceCenter.RaycastDistance\" /> instead."
       }
     },
     "enumerations": {},
     "structs": {},
-    "exceptions": {}
+    "exceptions": {},
+    "deprecated": true,
+    "deprecated_reason": "Use <see cref=\"M:SpaceCenter.RaycastDistance\" /> instead."
   }
 }

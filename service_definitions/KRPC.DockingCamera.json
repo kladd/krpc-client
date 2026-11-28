@@ -1,10 +1,10 @@
 {
   "DockingCamera": {
     "id": 11,
-    "documentation": "<doc>\n<summary>\nCamera service.\n</summary>\n</doc>",
+    "documentation": "<doc>\n<summary>\nProvides functionality to interact with Docking Camera (KURS).\n</summary>\n</doc>",
     "procedures": {
       "Camera": {
-        "id": 1,
+        "id": 223037699,
         "parameters": [
           {
             "name": "part",
@@ -20,18 +20,43 @@
           "service": "DockingCamera",
           "name": "Camera"
         },
-        "documentation": "<doc>\n<summary>\nGet a Camera part.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nGet the camera on a part.\nThrows an exception if the part is not an onboard camera or a docking port.\n</summary>\n<param name=\"part\">The part.</param>\n</doc>"
       },
-      "get_Available": {
-        "id": 2,
-        "parameters": [],
+      "Camera_Image": {
+        "id": 3686257349,
+        "parameters": [
+          {
+            "name": "this",
+            "type": {
+              "code": "CLASS",
+              "service": "DockingCamera",
+              "name": "Camera"
+            }
+          },
+          {
+            "name": "format",
+            "type": {
+              "code": "ENUMERATION",
+              "service": "StdLib",
+              "name": "ImageFormat"
+            },
+            "default_value": "AA=="
+          },
+          {
+            "name": "quality",
+            "type": {
+              "code": "SINT32"
+            },
+            "default_value": "lgE="
+          }
+        ],
         "return_type": {
-          "code": "BOOL"
+          "code": "BYTES"
         },
-        "documentation": "<doc>\n<summary>\nCheck if the Camera API is available.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nThe image from the camera, 256 by 256 pixels.\nThrows an exception if the camera is off or not started.\n</summary>\n<param name=\"format\">The format of the image.</param>\n<param name=\"quality\">The quality of a JPEG image, from 1 to 100.</param>\n<returns>The image data.</returns>\n<remarks>\nThe camera is switched on by setting the <c>IsEnabled</c> field of its\n<c>PartCameraModule</c> or <c>DockingCameraModule</c> to <c>true</c>, which also opens\nthe camera window.\n</remarks>\n</doc>"
       },
       "Camera_get_Part": {
-        "id": 3,
+        "id": 1368821971,
         "parameters": [
           {
             "name": "this",
@@ -49,27 +74,19 @@
         },
         "documentation": "<doc>\n<summary>\nGet the part containing this camera.\n</summary>\n</doc>"
       },
-      "Camera_get_Image": {
-        "id": 4,
-        "parameters": [
-          {
-            "name": "this",
-            "type": {
-              "code": "CLASS",
-              "service": "DockingCamera",
-              "name": "Camera"
-            }
-          }
-        ],
+      "get_Available": {
+        "id": 265274134,
+        "parameters": [],
         "return_type": {
-          "code": "BYTES"
+          "code": "BOOL"
         },
-        "documentation": "<doc>\n<summary>\nGet an image.\nReturns an empty byte array on failure.\n</summary>\n</doc>"
+        "documentation": "<doc>\n<summary>\nWhether Docking Camera (KURS) is available.\n</summary>\n</doc>"
       }
     },
     "classes": {
       "Camera": {
-        "documentation": "<doc>\n<summary>\nA Docking Camera.\n</summary>\n</doc>"
+        "id": 223037699,
+        "documentation": "<doc>\n<summary>\nA camera from Docking Camera (KURS), on an onboard camera part or a docking port.\n</summary>\n</doc>"
       }
     },
     "enumerations": {},

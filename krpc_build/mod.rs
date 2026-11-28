@@ -99,7 +99,12 @@ fn generate_module_definition(
     };
 
     quote! {
-        #[allow(clippy::type_complexity, clippy::too_many_arguments, deprecated)]
+        #[allow(
+            clippy::type_complexity,
+            clippy::too_many_arguments,
+            clippy::mutable_key_type,
+            deprecated
+        )]
         pub mod #service_mod_name {
             use crate::{
                 schema::{ToArgument, FromResponse},
@@ -350,76 +355,57 @@ fn generate_procedure_definition(
     let ret = get_return_type(definition)
         .unwrap_or_else(|e| panic!("{service_name}.{name}: {e}"));
     let deprecated = deprecated_attribute(definition);
-    if env::var("CARGO_FEATURE_TOKIO").is_ok() {
-        quote! {
-            impl #q_class_name {
-                #deprecated
-                pub(crate) fn #call_name(
-                    &self, #(#names: #types),*
-                ) -> Result<crate::schema::ProcedureCall, RpcError> {
-                    Ok(crate::client::Client::proc_call(
-                        #service_name,
-                        #name,
-                        vec![#(#as_args),*]
-                    ))
-                }
 
-                #deprecated
-                pub async fn #stream_name(
-                    &self, #(#names: #types),*
-                ) -> Result<crate::stream::Stream<#ret>, RpcError> {
-                    crate::stream::Stream::new(
-                        self.client.clone(),
-                        self.#call_name(#(#names),*)?
-                    ).await
-                }
-
-                #deprecated
-                pub async fn #fn_name(
-                    &self, #(#names: #types),*
-                ) -> Result<#ret, RpcError> {
-                    let request = crate::schema::Request::from(
-                        self.#call_name(#(#names),*)?);
-                    let response = self.client.call(request).await?;
-
-                    <#ret>::from_response(response, self.client.clone())
-                }
-            }
-        }
+    let adds_stream = definition
+        .get("return_type")
+        .and_then(|ty| ty.get("code"))
+        .and_then(Value::as_str)
+        == Some("STREAM");
+    let client_call = if adds_stream {
+        quote!(call_adding_stream)
     } else {
-        quote! {
-            impl #q_class_name {
-                #deprecated
-                pub(crate) fn #call_name(
-                    &self, #(#names: #types),*
-                ) -> Result<crate::schema::ProcedureCall, RpcError> {
-                    Ok(crate::client::Client::proc_call(
-                        #service_name,
-                        #name,
-                        vec![#(#as_args),*]
-                    ))
-                }
+        quote!(call)
+    };
 
-                #deprecated
-                pub fn #stream_name(
-                    &self, #(#names: #types),*
-                ) -> Result<crate::stream::Stream<#ret>, RpcError> {
-                    crate::stream::Stream::new(
-                        self.client.clone(),
-                        self.#call_name(#(#names),*)?
-                    )
-                }
+    let (asyncness, dot_await) = if env::var("CARGO_FEATURE_TOKIO").is_ok() {
+        (quote!(async), quote!(.await))
+    } else {
+        (quote!(), quote!())
+    };
 
-                #deprecated
-                pub fn #fn_name(
-                    &self, #(#names: #types),*
-                ) -> Result<#ret, RpcError> {
-                    let request = crate::schema::Request::from(
-                        self.#call_name(#(#names),*)?);
-                    let response = self.client.call(request)?;
+    quote! {
+        impl #q_class_name {
+            #deprecated
+            pub(crate) fn #call_name(
+                &self, #(#names: #types),*
+            ) -> Result<crate::schema::ProcedureCall, RpcError> {
+                Ok(crate::client::Client::proc_call(
+                    #service_name,
+                    #name,
+                    vec![#(#as_args),*]
+                ))
+            }
 
-                    <#ret>::from_response(response, self.client.clone())
-                }
+            #deprecated
+            pub #asyncness fn #stream_name(
+                &self, #(#names: #types),*
+            ) -> Result<crate::stream::Stream<#ret>, RpcError> {
+                crate::stream::Stream::new(
+                    self.client.clone(),
+                    self.#call_name(#(#names),*)?
+                )#dot_await
+            }
+
+            #deprecated
+            pub #asyncness fn #fn_name(
+                &self, #(#names: #types),*
+            ) -> Result<#ret, RpcError> {
+                let request = crate::schema::Request::from(
+                    self.#call_name(#(#names),*)?);
+                let response =
+                    self.client.#client_call(request)#dot_await?;
+
+                <#ret>::from_response(response, self.client.clone())
             }
         }
     }
@@ -521,11 +507,10 @@ fn decode_type(
         "ENUMERATION" => decode_class(ty),
         "CLASS" => decode_class(ty),
         "STRUCT" => decode_class(ty),
-        "EVENT" => quote!(crate::schema::Event),
+        "EVENT" => quote!(u64),
         "PROCEDURE_CALL" => quote!(crate::schema::ProcedureCall),
-        "STREAM" => quote!(crate::schema::Stream),
+        "STREAM" => quote!(u64),
         "SERVICES" => quote!(crate::schema::Services),
-        "STATUS" => quote!(crate::schema::Status),
         _ => return Err(format!("unsupported type code `{code}`")),
     };
 

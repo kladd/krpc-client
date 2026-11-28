@@ -6,6 +6,8 @@ Rust client for [kRPC](https://github.com/krpc/krpc) (Remote Procedure Calls for
 
 Work in progress. Bug-reports and contributions welcome. All procedures seem to work, but more testing is needed. Streams work, but Events are still on the way.
 
+This version requires kRPC v0.8.0 or later, which carries calls and stream updates over one connection. Use v0.7 of this crate with earlier servers.
+
 ```toml
 krpc-client = { git = "https://github.com/kladd/krpc-client" }
 ```
@@ -15,7 +17,7 @@ krpc-client = { git = "https://github.com/kladd/krpc-client" }
 Greet the crew with standard procedure calls.
 
 ```rust
-let client = Client::new("kRPC TEST", "127.0.0.1", 50000, 50001).unwrap();
+let client = Client::new("kRPC TEST", "127.0.0.1", 50000).unwrap();
 
 let sc = SpaceCenter::new(client.clone());
 
@@ -38,7 +40,7 @@ match ship.get_crew()?.first() {
 Keep track of time with streams.
 
 ```rust
-let client = Client::new("kRPC TEST", "127.0.0.1", 50000, 50001)?;
+let client = Client::new("kRPC TEST", "127.0.0.1", 50000)?;
 
 let space_center = SpaceCenter::new(client.clone());
 
